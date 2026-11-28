@@ -1,20 +1,27 @@
 import Link from "next/link";
-import { projectsData } from "../../content/projects";
+import { getRankedProjects } from "@/lib/projects-ranked";
 import ProjectItem from "./ProjectItem";
 import SectionHeading from "./SectionHeading";
 
-function Projects() {
-  const featured = projectsData.filter((p) => p.featured);
+async function Projects() {
+  const ranked = await getRankedProjects();
+  const top = ranked.slice(0, 6);
+  const stars = ranked.reduce((n, p) => n + p.stars, 0);
+  const forks = ranked.reduce((n, p) => n + p.forks, 0);
 
   return (
     <section className="mt-24 w-full">
       <SectionHeading
-        title="Selected projects"
-        subtitle="Recent open-source work, mostly around AI agents, developer tooling and systems."
+        title="Top projects"
+        subtitle={`Ranked by GitHub stars and forks, then by impact. ${stars} stars and ${forks} forks across my open-source work.`}
       />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {featured.map((project) => (
-          <ProjectItem key={project.title} project={project} />
+        {top.map((project, i) => (
+          <ProjectItem
+            key={project.title}
+            project={project}
+            badge={i === 0 ? "Most starred" : undefined}
+          />
         ))}
       </div>
       <div className="mt-8">
@@ -22,7 +29,7 @@ function Projects() {
           href="/projects"
           className="text-sm font-medium text-brand underline-offset-4 hover:underline"
         >
-          View all projects →
+          View all {ranked.length} projects →
         </Link>
       </div>
     </section>

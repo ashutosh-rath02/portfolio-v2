@@ -7,8 +7,8 @@ export type Project = {
   github?: string;
   /** Optional screenshot. New projects are text-first and don't need one. */
   img?: string;
-  /** Shown on the home page and at the top of /projects */
-  featured?: boolean;
+  /** Manual quality boost (0-100) added to stars + forks when ranking */
+  priority?: number;
   /** Short line shown above the title, e.g. "AI tooling" */
   category: string;
 };
@@ -19,8 +19,8 @@ export const projectsData: Project[] = [
   // ---- Featured: recent open-source work ----
   {
     title: "agentprobe",
+    priority: 60,
     category: "AI tooling",
-    featured: true,
     description:
       "Deterministic record-and-replay test harness for AI agents. Record your agent's OpenAI or Anthropic calls once, then replay them in CI with no network, no cost and no flakiness. Published on PyPI as a pytest plugin.",
     url: "https://pypi.org/project/pytest-agentprobe/",
@@ -29,8 +29,8 @@ export const projectsData: Project[] = [
   },
   {
     title: "LoopLens",
+    priority: 58,
     category: "AI tooling",
-    featured: true,
     description:
       "Chrome DevTools for AI agent loops. A local-first, real-time debugger that shows an agent's execution live and warns when it repeats itself, burns tokens, retries blindly or stops making progress.",
     url: "https://ashutosh-rath02.github.io/looplens/",
@@ -39,24 +39,24 @@ export const projectsData: Project[] = [
   },
   {
     title: "Traceforge",
+    priority: 55,
     category: "AI agent",
-    featured: true,
     description:
       "An AI agent that designs, edits and reviews KiCad circuit boards from plain English. It picks parts, writes the schematic, places and routes the PCB, then runs KiCad ERC and DRC and fixes what they report.",
     tech: ["Python", "KiCad", "Agents", "EDA"],
   },
   {
     title: "LiveClip",
+    priority: 40,
     category: "AI app",
-    featured: true,
     description:
       "Turns Twitch, Kick and YouTube streams into ready-to-post Shorts. Watches chat to clip moments seconds after they happen, and outputs 9:16 and 16:9 versions with captions, hook titles and AI-written post text.",
     tech: ["Python", "ffmpeg", "Whisper", "OpenAI"],
   },
   {
     title: "Schemantic",
+    priority: 50,
     category: "Multi-agent system",
-    featured: true,
     description:
       "Turns a circuit board's schematic PDF into a live connectivity graph, AI-identified parts with page-cited datasheet facts, and a grounded chat agent that reasons over the verified graph.",
     url: "https://schemantic.ashutoshrath.me/",
@@ -65,8 +65,8 @@ export const projectsData: Project[] = [
   },
   {
     title: "Software Factory",
+    priority: 45,
     category: "Developer tools",
-    featured: true,
     description:
       "A local tool you point at a repository. It reads requirements and tickets, gives each piece of work an isolated lane, runs an agent in it, and lets you watch and steer the agent while it works.",
     github: "https://github.com/ashutosh-rath02/software-factory",
@@ -74,8 +74,8 @@ export const projectsData: Project[] = [
   },
   {
     title: "PXR",
+    priority: 45,
     category: "Embedded systems",
-    featured: true,
     description:
       "Deterministic action admission for embedded systems. Checks actuator commands against authority, timing, parameter limits and device state before a driver runs, and triggers a local fallback when a lease expires.",
     url: "https://ashutosh-rath02.github.io/pxr/",
@@ -84,8 +84,8 @@ export const projectsData: Project[] = [
   },
   {
     title: "Chronicle",
+    priority: 45,
     category: "AI memory",
-    featured: true,
     description:
       "A deterministic bitemporal resolution engine for AI agent memory. Facts live in time-scoped supersession chains and freshness is resolved with plain SQL and Python, with no LLM judging what is current.",
     github: "https://github.com/ashutosh-rath02/chronicle",
@@ -95,6 +95,7 @@ export const projectsData: Project[] = [
   // ---- Research and systems ----
   {
     title: "TileCDC",
+    priority: 35,
     category: "Systems",
     description:
       "Content-defined chunking on CPU matrix units. 2.2 to 2.6 times faster than FastCDC on one core with deduplication ratio within 1%, using Intel AMX with an AVX-512 path.",
@@ -103,6 +104,7 @@ export const projectsData: Project[] = [
   },
   {
     title: "DYLAN",
+    priority: 35,
     category: "Research implementation",
     description:
       "A readable, tested Python implementation of DYLAN, dynamic graph indexing for label-filtered approximate nearest neighbour search (SIGMOD 2026). Supports online inserts without a rebuild.",
@@ -111,6 +113,7 @@ export const projectsData: Project[] = [
   },
   {
     title: "Dissonance",
+    priority: 35,
     category: "AI research",
     description:
       "Reads AI research papers, extracts factual claims and flags pairs of claims from different papers that actually disagree. Over 1,500 adjudicated conflicts, each re-verified against its source.",
@@ -119,6 +122,7 @@ export const projectsData: Project[] = [
   },
   {
     title: "indic-quant",
+    priority: 25,
     category: "Research",
     description:
       "A pilot study of how much llama.cpp quantization hurts a small multilingual model in Indic languages, and whether an Indic-calibrated importance matrix recovers the loss at the same file size.",
@@ -127,6 +131,7 @@ export const projectsData: Project[] = [
   },
   {
     title: "sys1",
+    priority: 30,
     category: "ML",
     description:
       "A small, open, self-hosted \"System One\" model that returns fast typed judgments (Choice, Score) with calibrated probabilities instead of generated text. Built in public, including what did not work.",
@@ -137,6 +142,7 @@ export const projectsData: Project[] = [
   // ---- Apps and tools ----
   {
     title: "Olive Green",
+    priority: 30,
     category: "Interactive fiction",
     description:
       "Murder mysteries you solve across a small fictional internet. Case 01 is set during Durga Puja in Kolkata. Answers and locked messages never reach the browser, and progress lives in a signed cookie.",
@@ -145,6 +151,7 @@ export const projectsData: Project[] = [
   },
   {
     title: "Threadnote",
+    priority: 20,
     category: "Collaboration",
     description:
       "A document and collaboration hub for Discord-connected teams. Documents, sharing, tasks and discussions through Discord commands and a web library, with GitHub as the home for published Markdown.",
@@ -152,6 +159,7 @@ export const projectsData: Project[] = [
   },
   {
     title: "NavApp",
+    priority: 15,
     category: "Robotics",
     description:
       "An independent Android app for the UGV Beast platform with its own camera, sensors, mapping and ESP32 connection. Includes a log-odds occupancy grid and ARCore depth scanning.",
@@ -160,6 +168,7 @@ export const projectsData: Project[] = [
   },
   {
     title: "json2toon",
+    priority: 10,
     category: "Developer tools",
     description:
       "A fast JSON to TOON converter in Rust with a web UI, following the TOON v2.0 spec for token-efficient LLM input.",
@@ -168,6 +177,7 @@ export const projectsData: Project[] = [
   },
   {
     title: "Corrective RAG",
+    priority: 10,
     category: "AI app",
     description:
       "A Corrective RAG question-answering app over documents using LangGraph and multiple LLM providers, with vector search and relevance grading.",
@@ -176,6 +186,7 @@ export const projectsData: Project[] = [
   },
   {
     title: "Timelens",
+    priority: 5,
     category: "Desktop app",
     description:
       "An Electron app that tracks your computer usage with screen captures and uses AI to analyze your activity patterns.",
@@ -184,6 +195,7 @@ export const projectsData: Project[] = [
   },
   {
     title: "whatsapp-agent",
+    priority: 25,
     category: "AI agent",
     description:
       "Save a link or note to your WhatsApp \"Message Yourself\" chat and an agent researches it on the web, then replies in the same chat with a short, cited briefing.",
@@ -192,6 +204,7 @@ export const projectsData: Project[] = [
   },
   {
     title: "clipsearch",
+    priority: 25,
     category: "AI app",
     description:
       "Ctrl-F for video. A local, private, multimodal search engine that finds what was said or shown in a video using Gemma, then jumps to the timestamp. Nothing leaves your machine.",
@@ -200,6 +213,7 @@ export const projectsData: Project[] = [
   },
   {
     title: "LinguaLoop",
+    priority: 25,
     category: "AI backend",
     description:
       "A production-style AI language tutor backend covering RAG, agents, memory, guardrails, evals, real-time voice, observability and failure handling.",
@@ -208,6 +222,7 @@ export const projectsData: Project[] = [
   },
   {
     title: "Atrophy",
+    priority: 20,
     category: "CLI",
     description:
       "Are you getting worse at coding without AI? A command-line app that hands you small exercises to solve unaided, grades them, and charts a skill rating over the weeks.",
@@ -216,6 +231,7 @@ export const projectsData: Project[] = [
   },
   {
     title: "Phantom Range",
+    priority: 20,
     category: "Browser game",
     description:
       "A webcam AR shooting range. Make a finger gun at your camera and a weapon appears in your hand with recoil, brass and spatial sound. Runs entirely in the browser.",
